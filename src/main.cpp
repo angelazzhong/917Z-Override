@@ -2,10 +2,10 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
 
 pros::Controller master(pros::E_CONTROLLER_MASTER);
-pros::MotorGroup left_mg({});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
-pros::MotorGroup right_mg({});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+pros::MotorGroup left_mg({-2, -9}, pros::MotorGearset::blue); // Creates a motor group with forwards ports 1 & 3 and reversed port 2
+pros::MotorGroup right_mg({12, 19}, pros::MotorGearset::blue);  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 lemlib::omniwheel::NEW_325
-pros::Imu imu();
+pros::Imu imu(5);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&left_mg, // left motor group
