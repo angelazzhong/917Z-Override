@@ -1,10 +1,15 @@
 #include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "lemlib/chassis/trackingWheel.hpp"
+#include "pros/misc.h"
+#include "pros/motor_group.hpp"
 
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup left_mg({-2,-9});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 pros::MotorGroup right_mg({12,19});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+
+pros::MotorGroup lift({-4}); // Creates a motor group with forwards ports 3
+pros::MotorGroup claw({4});
 
 pros::Imu imu (20);
 
@@ -85,6 +90,9 @@ void on_center_button() {
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
     // print position to brain screen
@@ -129,7 +137,20 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void pid_testing() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 5000);
+    chassis.turnToHeading(180, 1000);
+}
+
+void qualification_autonomous() {
+    chassis.setPose(0, 0, 0);
+}
+
+
+void autonomous() {
+    pid_testing();
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -155,7 +176,22 @@ void opcontrol() {
         // move the robot
         chassis.arcade(leftY, rightX);
 
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            lift.move_voltage(12000);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+            lift.move_voltage(-12000);
+        } else {
+            lift.brake();
+        }
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            claw.move_voltage(12000);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            claw.move_voltage(-12000);
+        } else {
+            claw.brake();
+        }
         // delay to save resources
         pros::delay(25);
+        
     }
 }
