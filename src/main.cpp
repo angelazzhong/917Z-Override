@@ -148,10 +148,33 @@ void qualification_autonomous() {
 }
 
 
-void autonomous() {
-    pid_testing();
+void autonomous1() {
+    chassis.setPose(0,0,0);
+    chassis .moveToPoint(0,10, 3000);
+    chassis.moveToPoint(0, 0, 3000, {.forwards = false});
+    chassis .moveToPoint(0,12, 3000);
+    chassis.moveToPoint(0, 0, 3000, {.forwards = false});
+    chassis .moveToPoint(0,24, 3000);
+    chassis.turnToHeading(270, 1000);
+    chassis.moveToPoint(-18, 24, 3000);
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(-5.73, 34.91, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    chassis.moveToPoint(-18.24, 26.58, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    chassis.moveToPoint(-10.42, 31.27, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    chassis.moveToPoint(-22.93, 40.65, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    chassis.moveToPoint(-22.41, 31.27, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
 }
-
+void autonomous2() {
+    chassis.setPose(0,0,0);
+    chassis .moveToPoint(0,10, 3000);
+    chassis.moveToPoint(0, 0, 3000, {.forwards = false});
+    chassis .moveToPoint(0,12, 3000);
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(14.59, 15.11, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    chassis.moveToPoint(8.34, 8.34, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    chassis.moveToPoint(18.24, 39.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    chassis.moveToPoint(20.32, 30.22, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+}
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
