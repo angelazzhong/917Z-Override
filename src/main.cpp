@@ -8,8 +8,9 @@ pros::Controller master(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup left_mg({-2,-9});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 pros::MotorGroup right_mg({12,19});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 
-pros::MotorGroup lift({-4}); // Creates a motor group with forwards ports 3
+pros::MotorGroup lift({-4, -5}); // Creates a motor group with forwards ports 3 and 4
 pros::MotorGroup claw({4});
+pros::MotorGroup toggle({3});
 
 pros::Imu imu (20);
 
@@ -90,8 +91,12 @@ void on_center_button() {
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    toggle.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
@@ -206,12 +211,21 @@ void opcontrol() {
         } else {
             lift.brake();
         }
+
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             claw.move_voltage(12000);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             claw.move_voltage(-12000);
         } else {
             claw.brake();
+        }
+        
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+            toggle.move_voltage(12000);
+            left_mg.brake();
+            right_mg.brake();
+        } else {
+            toggle.brake();
         }
         // delay to save resources
         pros::delay(25);
