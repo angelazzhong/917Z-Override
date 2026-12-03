@@ -180,6 +180,48 @@ void autonomous2() {
     chassis.moveToPoint(18.24, 39.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
     chassis.moveToPoint(20.32, 30.22, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
 }
+
+void autonomous3() {
+    chassis.setPose(0,0,0);
+    //first goal
+    // Starting point: (-67.99 in, 0.48 in)
+    chassis.moveToPoint(22.32, -23.46, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    chassis.moveToPoint(44.63, -24.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    chassis.moveToPoint(21.74, -23.46, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    chassis.moveToPoint(21.17, -47.49, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    chassis.moveToPoint(21.17, -22.89, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
+    chassis.moveToPoint(0.00, -57.79, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 7
+    chassis.moveToPoint(22.32, -22.89, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 8
+    chassis.moveToPoint(-1.14, -22.32, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 9
+    chassis.moveToPoint(21.17, -22.89, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 10
+    chassis.moveToPoint(0.57, -58.94, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 11
+    chassis.moveToPoint(21.17, -23.46, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 12
+    
+    //second goal
+    // Starting point: (-46.82 in, -23.55 in)
+    chassis.setPose(0,0,0);
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(-20.60, -35.48, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    chassis.moveToPoint(24.03, -24.03, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    chassis.moveToPoint(23.46, -45.77, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    chassis.moveToPoint(24.03, -24.03, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    chassis.moveToPoint(-20.60, -34.90, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
+    chassis.moveToPoint(24.60, -24.03, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 7
+    chassis.moveToPoint(-21.17, -36.05, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 8
+    chassis.moveToPoint(24.60, -24.03, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 9
+    chassis.moveToPoint(-20.60, -36.62, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 10
+    chassis.moveToPoint(24.60, -24.03, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 11
+    
+    //third goal + toggle
+    // Starting point: (-22.79 in, -47.01 in)
+    chassis.setPose(0,0,0);
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(-45.77, -11.44, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    chassis.moveToPoint(22.89, -21.17, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    //push toggle
+    chassis.moveToPoint(15.45, 24.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    chassis.moveToPoint(23.46, 47.49, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+}
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -219,7 +261,7 @@ void opcontrol() {
         } else {
             claw.brake();
         }
-        
+
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
             toggle.move_voltage(12000);
             left_mg.brake();
