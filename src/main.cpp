@@ -247,9 +247,9 @@ void opcontrol() {
         chassis.arcade(leftY, rightX);
 
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            lift.move_voltage(12000);
+            lift.move_voltage(6000);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            lift.move_voltage(-12000);
+            lift.move_voltage(-6000);
         } else {
             lift.brake();
         }
