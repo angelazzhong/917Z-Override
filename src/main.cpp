@@ -1,18 +1,17 @@
 #include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "lemlib/chassis/trackingWheel.hpp"
+#include "pros/imu.hpp"
 #include "pros/misc.h"
 #include "pros/motor_group.hpp"
 
 pros::Controller master(pros::E_CONTROLLER_MASTER);
-pros::MotorGroup left_mg({-2,-9});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
-pros::MotorGroup right_mg({12,19});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-
-pros::MotorGroup lift({-4, -5}); // Creates a motor group with forwards ports 3 and 4
-pros::MotorGroup claw({4});
-pros::MotorGroup toggle({3});
-
-pros::Imu imu (20);
+pros::MotorGroup left_mg({-19,-20});   
+pros::MotorGroup right_mg({11,14});  
+pros::MotorGroup lift({-4, 2}); 
+pros::MotorGroup claw({8});
+pros::MotorGroup toggle({18});
+pros::IMU imu (20);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&left_mg, // left motor group
@@ -22,11 +21,6 @@ lemlib::Drivetrain drivetrain(&left_mg, // left motor group
                               600, // drivetrain rpm 
                               2 // horizontal drift is 2 (for now)
 );
-// replace 'A', 'B', with the ports the sensor is connected to
-pros::adi::Encoder vertical_encoder('A', 'B');
-// replace 1 with the port the rotation sensor is connected to
-pros::Rotation horizontal_sensor(1);
-
 // this runs at the start of the program
 
 lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel 1, set to null
@@ -154,6 +148,7 @@ void qualification_autonomous() {
 
 
 void autonomous1() {
+    claw.move_voltage(12000);
     chassis.setPose(0,0,0);
     chassis .moveToPoint(0,10, 3000);
     chassis.moveToPoint(0, 0, 3000, {.forwards = false});
@@ -170,6 +165,7 @@ void autonomous1() {
     chassis.moveToPoint(-22.41, 31.27, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
 }
 void autonomous2() {
+    claw.move_voltage(12000);
     chassis.setPose(0,0,0);
     chassis .moveToPoint(0,10, 3000);
     chassis.moveToPoint(0, 0, 3000, {.forwards = false});
@@ -182,6 +178,7 @@ void autonomous2() {
 }
 
 void autonomous3() {
+    claw.move_voltage(12000);
     chassis.setPose(0,0,0);
     //first goal
     // Starting point: (-67.99 in, 0.48 in)
