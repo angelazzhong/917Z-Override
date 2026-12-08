@@ -155,7 +155,6 @@ void autonomous1() {
     chassis .moveToPoint(0,12, 3000);
     chassis.moveToPoint(0, 0, 3000, {.forwards = false});
     chassis .moveToPoint(0,24, 3000);
-    chassis.turnToHeading(270, 1000);
     chassis.moveToPoint(-18, 24, 3000);
     chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
     chassis.moveToPoint(-5.73, 34.91, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
@@ -258,13 +257,19 @@ void opcontrol() {
         } else {
             claw.brake();
         }
-
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
             toggle.move_voltage(12000);
             left_mg.brake();
             right_mg.brake();
         } else {
             toggle.brake();
+        }
+        if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+            autonomous1();
+        }if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+            autonomous2();
+        }if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
+            autonomous3();
         }
         // delay to save resources
         pros::delay(25);
