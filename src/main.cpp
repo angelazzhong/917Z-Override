@@ -267,7 +267,7 @@ void opcontrol() {
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)/1.5;
 
         // move the robot
-        chassis.arcade(leftY, rightX);
+        chassis.curvature(leftY, rightX);
 
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             lift.move_voltage(6000);
@@ -278,13 +278,14 @@ void opcontrol() {
         }
 
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-            claw.move_voltage(12000);
+            claw.move_voltage(6000);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-            claw.move_voltage(-12000);
+            claw.move_voltage(-6000);
         } else {
             claw.brake();
         }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+            lift.move_voltage(12000);
             left_mg.brake();
             right_mg.brake();
             toggle.move_voltage(12000);
