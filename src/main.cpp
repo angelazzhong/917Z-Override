@@ -179,8 +179,32 @@ void autonomous2() {
 void autonomous3() {
     claw.move_voltage(12000);
     chassis.setPose(0,0,0);
+    // libKW MTPoint v0.1
+    // Starting point: (-61.44 in, -0.15 in)
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(7.92, -14.08, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    //put down pin
+    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    chassis.moveToPoint(1.76, -54.55, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    //pick up pin
+    for(int i = 0; i < 5; i++) {
+        chassis.moveToPoint(7.92, -33.43, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 8
+        //put down pin
+        chassis.moveToPoint(1.76, -54.55, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+        //pick up pin
+    }
+    for (int i = 0; i < 4; i++) {
+        chassis.moveToPoint(43.11, -58.07, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+        //put down pin
+        chassis.moveToPoint(1.76, -54.55, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+        //pick up pin
+    }
+    chassis.moveToPoint(43.11, -58.07, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    chassis.moveToPoint(53.67, -46.63, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
+    chassis.moveToPoint(51.03, -0.88, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 7
     //first goal
     // Starting point: (-67.99 in, 0.48 in)
+    /*
     chassis.moveToPoint(22.32, -23.46, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
     chassis.moveToPoint(44.63, -24.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
     chassis.moveToPoint(21.74, -23.46, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
@@ -217,6 +241,9 @@ void autonomous3() {
     //push toggle
     chassis.moveToPoint(15.45, 24.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
     chassis.moveToPoint(23.46, 47.49, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    */
+
+
 }
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -258,9 +285,9 @@ void opcontrol() {
             claw.brake();
         }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-            toggle.move_voltage(12000);
             left_mg.brake();
             right_mg.brake();
+            toggle.move_voltage(12000);
         } else {
             toggle.brake();
         }
