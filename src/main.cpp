@@ -164,16 +164,33 @@ void autonomous1() {
     chassis.moveToPoint(-22.41, 31.27, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 6
 }
 void autonomous2() {
-    claw.move_voltage(12000);
+   // claw.move_voltage(12000);
+    //chassis.setPose(0,0,0);
+    //chassis .moveToPoint(0,10, 3000);
+    //chassis.moveToPoint(0, 0, 3000, {.forwards = false});
+    //chassis .moveToPoint(0,12, 3000);
+    //chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
+    //chassis.moveToPoint(14.59, 15.11, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
+    //chassis.moveToPoint(8.34, 8.34, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
+    //chassis.moveToPoint(18.24, 39.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
+    //chassis.moveToPoint(20.32, 30.22, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
     chassis.setPose(0,0,0);
-    chassis .moveToPoint(0,10, 3000);
-    chassis.moveToPoint(0, 0, 3000, {.forwards = false});
-    chassis .moveToPoint(0,12, 3000);
-    chassis.moveToPoint(0.00, 0.00, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 1
-    chassis.moveToPoint(14.59, 15.11, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 2
-    chassis.moveToPoint(8.34, 8.34, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 3
-    chassis.moveToPoint(18.24, 39.60, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 4
-    chassis.moveToPoint(20.32, 30.22, 2000, {.forwards = true, .maxSpeed = 127, .minSpeed = 0}); // Point 5
+    chassis.moveToPoint(0, 20, 1000);
+    for (int i=1; i<=52; i++)
+    {
+      chassis.turnToHeading(90, int (500));  
+      toggle.move_voltage(10000);
+      if(i%2==1)
+      {
+       claw.move_voltage(10000);
+      }
+      else{
+        claw.move_voltage(-10000);
+      }
+ 
+    }
+    chassis.moveToPoint(0, 60, int 1000);
+
 }
 
 void autonomous3() {
@@ -269,13 +286,13 @@ void opcontrol() {
         // move the robot
         chassis.curvature(leftY, rightX);
 
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            lift.move_voltage(6000);
-        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            lift.move_voltage(-6000);
-        } else {
-            lift.brake();
-        }
+       // if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+         //   lift.move_voltage(6000);
+        //} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+        //    lift.move_voltage(-6000);
+       // } else {
+        //    lift.brake();
+       // }
 
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             claw.move_voltage(6000);
@@ -285,7 +302,6 @@ void opcontrol() {
             claw.brake();
         }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-            lift.move_voltage(12000);
             left_mg.brake();
             right_mg.brake();
             toggle.move_voltage(12000);
